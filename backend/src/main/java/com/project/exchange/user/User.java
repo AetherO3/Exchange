@@ -6,9 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -17,9 +15,7 @@ import lombok.Setter;
 @Table(name = "user")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
 public class User {
 
     @Id
@@ -27,11 +23,17 @@ public class User {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    @NotNull(message = "Username cannot be blank.")
+    @NotBlank(message = "Username cannot be blank.")
     private String userName;
 
+// TODO: custom setter to prevent change in user PasswordHash.
     @Column(nullable = false)
-    @NotNull(message = "Password cannot be blank.")
+    @NotBlank(message = "Password cannot be blank.")
     private String passwordHash;
+
+    public User(String userName, String passwordHash){
+        this.userName = userName;
+        this.passwordHash = passwordHash;
+    }
 
 }
