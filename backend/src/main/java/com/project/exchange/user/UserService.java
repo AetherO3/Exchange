@@ -12,16 +12,22 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public User register(String userName, String password){
+    public Users getUserData(Long id){
+        Users user = userRepository.findById(id)
+            .orElseThrow(()->new RuntimeException("User not found"));
+
+        return user;
+    }
+
+    public Users registerUser(String userName, String password){
 
         if(userRepository.existsByUserName(userName)){
-            throw new IllegalArgumentException("Username" + userName + " already taken.");
+            System.out.println("Username already taken.");
         }
-        
-        String passwordHash = passwordEncoder.encode(password);
 
-        User user = new User(userName, passwordHash);
-
-        return userRepository.save(user);
+        return userRepository.save(Users.builder()
+                .userName(userName)
+                .passwordHash(passwordEncoder.encode(password))
+                .build());
     }
 }
