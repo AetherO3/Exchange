@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -17,13 +19,18 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/{id}")
-    public Users getUserData(@PathVariable Long id){
+    public UserResponseDto getUserData(@PathVariable Long id){
         return userService.getUserData(id);
     }
 
     @PostMapping("/register")
-    public Users registerUser(@RequestBody RegisterUserDto dto){
+    public UserResponseDto registerUser(@RequestBody RegisterUserDto dto){
         return userService.registerUser(dto.userName(), dto.password());
+    }
+
+    @PostMapping("/login")
+    public UserResponseDto loginUser(@RequestBody UserLoginDto dto, HttpServletRequest req, HttpServletResponse res){
+        return userService.loginUser(dto.userName(), dto.password(), req, res);
     }
 
 }
