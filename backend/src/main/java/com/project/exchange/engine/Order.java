@@ -10,8 +10,8 @@ public class Order {
     private final Long orderId;
     private final Long userId;
     private final Side orderSide;
-    private final double orderPrice;
-    private final double orderQuantity;
-    private double remainingOrderQuantity;
+    private final long orderPrice;
+    private final long orderQuantity;
+    private final long remainingOrderQuantity;
     private final long timestamp;
 }
