@@ -1,3 +1,3 @@
 package com.project.exchange.engine;
 
-public record Trade(Long buyOrderId, Long sellOrderId, double price, double quantitiy, long timestamp) { }
+public record Trade(long buyOrderId, long sellOrderId, long price, long quantity, long timestamp) { }
