@@ -8,7 +8,7 @@ public class MatchingEngine {
     private final TreeMap<Long, PriceLevel> bids = new TreeMap<>(Comparator.reverseOrder());
     private final HashMap<Long, Order> orderIndex = new HashMap<>();
 
-    public List<Trade> newOrder(Order order) {
+    public List<Trade> addOrder(Order order) {
 
         List<Trade> tradesMade = new ArrayList<>();
 
@@ -74,6 +74,20 @@ public class MatchingEngine {
             same.remove(orderPrice);
 
         orderIndex.remove(id);
+    }
+
+    public List<Trade> update(long orderId, long userId, long newPrice, long newQty, long newOrderId) {
+        if (newPrice <= 0 || newQty <= 0)
+            throw new IllegalArgumentException("Price and quantity must be positive.");
+
+        Order order = orderIndex.get(orderId);
+
+        cancelOrder(orderId, userId);
+
+        Order newOrder = new Order(newOrderId, userId, order.getOrderSide(), newPrice,
+                newQty, System.currentTimeMillis());
+
+        return addOrder(newOrder);
     }
 
 }
