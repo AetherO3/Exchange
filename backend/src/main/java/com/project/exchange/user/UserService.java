@@ -23,6 +23,8 @@ public class UserService {
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
+    // TODO: Find user by username(Which user is gonna know their userId).
+    // TODO: The user can get only their data, whereas the admin can get any user's data.
     public UserResponseDto getUserData(Long id){
         Users user = userRepository.findById(id)
             .orElseThrow(()->new RuntimeException("User not found"));

@@ -6,13 +6,14 @@ public class MatchingEngine {
 
     private final TreeMap<Long, PriceLevel> asks = new TreeMap<>();
     private final TreeMap<Long, PriceLevel> bids = new TreeMap<>(Comparator.reverseOrder());
+    private final HashMap<Long, Order> orderIndex = new HashMap<>();
 
     public List<Trade> newOrder(Order order) {
 
         List<Trade> tradesMade = new ArrayList<>();
 
-        TreeMap<Long, PriceLevel> opposite = order.getOrderSide() == Side.BUY ? asks : bids;
-        TreeMap<Long, PriceLevel> same = order.getOrderSide() == Side.BUY ? bids : asks;
+        TreeMap<Long, PriceLevel> opposite = order.getOrderSide() == Side.BUY ? asks : bids,
+                same = order.getOrderSide() == Side.BUY ? bids : asks;
 
         while (!opposite.isEmpty()
                 && (order.getOrderSide() == Side.BUY ? order.getOrderPrice() >= opposite.firstKey()
@@ -34,15 +35,45 @@ public class MatchingEngine {
 
             restingOrders.fill(resting, tradeQuantity);
 
+            if (resting.getRemainingOrderQuantity() == 0)
+                orderIndex.remove(resting.getOrderId());
+
             if (restingOrders.isEmpty())
                 opposite.remove(tradePrice);
-
         }
 
-        if (order.getRemainingOrderQuantity() != 0)
+        if (order.getRemainingOrderQuantity() != 0) {
             same.computeIfAbsent(order.getOrderPrice(), k -> new PriceLevel()).add(order);
+            orderIndex.put(order.getOrderId(), order);
+        }
 
         return tradesMade;
+    }
+
+    public void cancelOrder(Long id, Long userId) {
+        Order order = orderIndex.get(id);
+
+        // TODO: Custom Order not found exception 404
+        if (order == null)
+            throw new IllegalArgumentException("The id : " + id + ", does not exist.");
+
+        // TODO: Custom not your order exception 403
+        if (!userId.equals(order.getUserId()))
+            throw new IllegalArgumentException("Only the user can delete their order.");
+
+        long orderPrice = order.getOrderPrice();
+
+        TreeMap<Long, PriceLevel> same = order.getOrderSide() == Side.BUY ? bids : asks;
+
+        PriceLevel level = same.get(orderPrice);
+
+        level.remove(order);
+        order.cancel();
+
+        if (level.isEmpty())
+            same.remove(orderPrice);
+
+        orderIndex.remove(id);
     }
 
 }
