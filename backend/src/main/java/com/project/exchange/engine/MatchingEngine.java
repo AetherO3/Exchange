@@ -76,16 +76,11 @@ public class MatchingEngine {
         orderIndex.remove(id);
     }
 
-    public List<Trade> update(long orderId, long userId, long newPrice, long newQty, long newOrderId) {
-        if (newPrice <= 0 || newQty <= 0)
+    public List<Trade> update(long oldOrderId, long userId, Order newOrder) {
+        if (newOrder.getOrderPrice() <= 0 || newOrder.getOrderQuantity() <= 0)
             throw new IllegalArgumentException("Price and quantity must be positive.");
 
-        Order order = orderIndex.get(orderId);
-
-        cancelOrder(orderId, userId);
-
-        Order newOrder = new Order(newOrderId, userId, order.getOrderSide(), newPrice,
-                newQty, System.currentTimeMillis());
+        cancelOrder(oldOrderId, userId);
 
         return addOrder(newOrder);
     }
