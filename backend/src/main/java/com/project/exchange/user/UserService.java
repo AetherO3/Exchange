@@ -14,6 +14,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
+import com.project.exchange.entities.Users;
+
 @Service
 @RequiredArgsConstructor
 public class UserService {

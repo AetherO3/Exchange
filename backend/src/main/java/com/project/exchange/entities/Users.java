@@ -1,4 +1,4 @@
-package com.project.exchange.user;
+package  com.project.exchange.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

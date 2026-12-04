@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
 
+import com.project.exchange.entities.Users;
+
 @Service
 @RequiredArgsConstructor
 public class ApplicationUserDetailsService implements UserDetailsService{
