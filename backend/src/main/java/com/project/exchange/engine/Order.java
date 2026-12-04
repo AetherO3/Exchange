@@ -26,7 +26,7 @@ public class Order {
     }
 
     public void fill(long quantity){
-        if(quantity < 0 || quantity > remainingOrderQuantity)
+        if(quantity <= 0 || quantity > remainingOrderQuantity)
             throw new IllegalArgumentException("Invalid quantity : " + quantity);
 
         remainingOrderQuantity -= quantity;
